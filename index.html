@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สำหรับคนขายขนมที่น่ารักที่สุด 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>ถึงหมูอุ้ดอุ้ด 💌</h1>
+    <p id="message">คลิกปุ่มด้านล่างเพื่อเริ่มอ่าน ❤️</p>
+
+    <button id="nextBtn">เริ่มเลย</button>
+
+    <audio id="bgMusic" src="รู้มั้ยจ๊ะ.mp3" preload="auto" loop></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Prompt", sans-serif;
+  background: linear-gradient(135deg, #ffe6e6, #fff0f5);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 400px;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.2em;
+  color: #555;
+  min-height: 60px;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff6b8a;
+}
+const messages = [
+  "รู้มั๊ยจ๊ะว่ารักเหมือนฝันที่เธอให้มา 💗",
+  "รักซึ้งๆ ที่เห็นภาพเธอปรากฏในตา 🌷",
+  "รักที่เธอให้มาจะคอยรักษาดูแลด้วยใจ 💞",
+  "และในคำคำนี้ที่ฉันควรพูดออกไป 💌",
+  "และจะไม่มีวันเสียใจที่พูดออกมา ✨",
+  "รู้เพียงว่าฉันนั้นรักเธอทุกสิ่งที่สวยงาม 💕",
+  "ที่อยู่ในสายตาของเธอนั้น ทุกอย่างที่สัมผัส 🌈",
+  "ที่เราได้รักกันจนวันนี้ 💖"
+];
+
+const messageElement = document.getElementById("message");
+const button = document.getElementById("nextBtn");
+const music = document.getElementById("bgMusic");
+
+let index = 0;
+
+button.addEventListener("click", () => {
+  if (index === 0) {
+    music.play(); // เล่นเพลงเมื่อเริ่มกด
+  }
+
+  if (index < messages.length) {
+    messageElement.textContent = messages[index];
+    index++;
+    if (index === messages.length) {
+      button.textContent = "จบแล้ว 💕";
+    }
+  } else {
+    messageElement.textContent = "ขอบคุณที่ฟังจนจบนะ รักเธอที่สุดเลย 💗";
+    button.style.display = "none";
